@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى جود 🤍</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Tahoma,sans-serif;
+background:linear-gradient(135deg,#ff8db7,#ffd8e8,#fff);
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+#intro{
+position:fixed;
+inset:0;
+background:#ff4f87;
+color:#fff;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:40px;
+transition:1s;
+z-index:100;
+}
+
+#count{
+font-size:80px;
+margin-top:20px;
+}
+
+.card{
+display:none;
+background:rgba(255,255,255,.9);
+padding:35px;
+width:90%;
+max-width:650px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,.2);
+animation:fade 2s;
+}
+
+h1{
+color:#ff2d75;
+margin-bottom:20px;
+font-size:42px;
+}
+
+#text{
+font-size:24px;
+line-height:2;
+white-space:pre-line;
+min-height:260px;
+color:#444;
+}
+
+button{
+margin-top:20px;
+padding:14px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff2d75;
+color:#fff;
+cursor:pointer;
+}
+
+#last{
+display:none;
+margin-top:20px;
+font-size:25px;
+color:#ff2d75;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.8)}
+to{opacity:1;transform:scale(1)}
+}
+
+.heart{
+position:absolute;
+font-size:30px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px)}
+100%{transform:translateY(110vh)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+<div>جود... عندي شيء أقوله لك 🤍</div>
+<div id="count">3</div>
+</div>
+
+<div class="card" id="card">
+<h1>❤️ إلى جود ❤️</h1>
+
+<div id="text"></div>
+
+<button onclick="showLast()">اضغطي هنا 🤍</button>
+
+<div id="last">
+الله يديمك بحياتي 🤍🌸<br>
+وما فيه طلوع من الأونرية 😂❤️
+</div>
+
+</div>
+
+<script>
+
+let c=3;
+
+let counter=setInterval(()=>{
+c--;
+document.getElementById("count").innerHTML=c;
+
+if(c==0){
+
+clearInterval(counter);
+
+document.getElementById("intro").style.opacity="0";
+
+setTimeout(()=>{
+document.getElementById("intro").style.display="none";
+document.getElementById("card").style.display="block";
+typeText();
+},1000);
+
+}
+
+},1000);
+
+const msg=`أفضل أخت وأفضل صديقة تعرفت عليها. 🤍
+
+أحبك في الله، وأعتبرك مثل أخواتي.
+
+لا يروح تفكيرك بعيد 😂❤️
+
+وما فيه طلوع من الأونرية...
+ما أقدر أكمل لوحدي. 🥹🤍
+
+الله يحفظك ويديمك بحياتي دائماً.`;
+
+let i=0;
+
+function typeText(){
+
+if(i<msg.length){
+
+document.getElementById("text").innerHTML+=msg.charAt(i);
+
+i++;
+
+setTimeout(typeText,45);
+
+}
+
+}
+
+function showLast(){
+
+document.getElementById("last").style.display="block";
+
+}
+
+function heart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=Math.random()>0.5?"❤️":"🤍";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(3+Math.random()*4)+"s";
+
+h.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),7000);
+
+}
+
+setInterval(heart,250);
+
+</script>
+
+</body>
+</html>
